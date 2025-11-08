@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធពិនិត្យព័ត៌មានអចលនវត្ថុ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Khmer+OS+Content&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Khmer OS Content', 'Moul', sans-serif; 
+            background-color: #f0f3f6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 0;
+            overflow: hidden;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* --- Header Section (Logo and Title) --- */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 15px 15px 10px 15px;
+        }
+
+        .header-logo {
+            width: 45px;
+            height: 45px;
+            background-color: transparent; 
+            margin-right: 10px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 1px solid #00427c;
+        }
+
+        .header-title {
+            font-size: 16px;
+            color: #00427c; 
+            font-weight: bold;
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .header-subtitle {
+            font-size: 10px;
+            color: #555;
+            text-transform: uppercase;
+            text-align: left;
+            margin-top: 2px;
+        }
+
+        /* --- Navigation Tabs --- */
+        .tabs {
+            display: flex;
+            background-color: #dbeaff;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .tab {
+            flex-grow: 1;
+            padding: 12px 5px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #00427c;
+            cursor: pointer;
+            border-right: 1px solid #cce0ff;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.1s;
+        }
+
+        .tab-icon {
+            margin-right: 5px;
+            font-size: 16px;
+        }
+        
+        /* Active tab color match */
+        .active-tab {
+            background-color: white;
+            border-bottom: 3px solid #1085c8;
+            margin-bottom: -1px; 
+            color: #1085c8; 
+        }
+        
+        /* --- Content Area --- */
+        .content {
+            display: none; 
+            padding-bottom: 20px;
+        }
+        
+        .content.active {
+            display: block;
+        }
+
+        .update-time {
+            text-align: right;
+            font-size: 11px;
+            color: #888;
+            padding: 10px 15px 0 15px;
+        }
+
+        /* --- Table Styling --- */
+        .data-table {
+            width: 100%;
+            font-size: 14px;
+        }
+        
+        /* Full Width Label Rows (Certificate and Location) */
+        .full-width-label-row {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 15px;
+            background-color: #f0f6ff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .full-label-text {
+            font-weight: normal;
+            color: #555;
+            padding-bottom: 5px;
+        }
+
+        .full-value-text {
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Standard 50/50 Data Rows */
+        .data-row {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-label, .data-value {
+            padding: 10px 15px;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+        }
+
+        .data-label {
+            flex: 0 0 50%;
+            font-weight: normal;
+            color: #555;
+            border-right: 1px solid #eee;
+            background-color: white;
+        }
+
+        .data-value {
+            flex: 1;
+            color: #333;
+            font-weight: normal;
+        }
+        
+        /* Location details color */
+        .location-value {
+            color: #00427c;
+        }
+
+        /* --- OWNER DETAILS ROW (New Section) --- */
+        .owner-details-row {
+            display: flex;
+            align-items: flex-start; /* Align content to the top */
+            padding: 10px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #f0f6ff;
+        }
+
+        .owner-photo-container {
+            flex-shrink: 0; /* Prevents the photo from shrinking */
+            width: 80px;
+            height: 100px;
+            margin-right: 15px;
+            background-color: #ccc;
+            border: 1px solid #aaa;
+            overflow: hidden;
+        }
+
+        .owner-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the photo fills the container without distortion */
+            display: block;
+        }
+
+        .owner-info {
+            flex-grow: 1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .owner-label {
+            color: #555;
+            font-weight: normal;
+        }
+
+        .owner-value {
+            color: #000;
+            font-weight: bold;
+            display: block;
+        }
+        
+        /* --- Page 2: Payment Screen --- */
+        .payment-screen {
+            padding: 50px 15px 30px 15px;
+            text-align: center;
+        }
+        
+        .payment-text {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .payment-amount {
+            font-size: 24px;
+            color: #00427c;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .payment-button {
+            border: none;
+            padding: 15px 20px;
+            margin: 15px auto 10px auto;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%; 
+            max-width: 250px; 
+            box-sizing: border-box;
+            font-family: inherit;
+            display: block; 
+            cursor: pointer;
+            text-decoration: none;
+            line-height: 1.2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pay-button {
+            background-color: #1085c8;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .camdigikey-button {
+            background-color: white;
+            color: #1085c8;
+            border: 1px solid #1085c8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <img class="header-logo" src="./image/logo.png" alt="Ministry Logo">
+            <div class="header-text">
+                <div class="header-title">ក្រសួងរៀបចំដែនដី នគរូបនីយកម្ម និងសំណង់</div>
+                <div class="header-subtitle">Ministry of Land Management, Urban Planning and Construction (MLMUPC)</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active-tab" id="tab-details" data-target="details-content">
+                <span class="tab-icon">☰</span> ព័ត៌មានអចលនវត្ថុ
+            </div>
+            <div class="tab" id="tab-payment" data-target="payment-content">
+                <span class="tab-icon">ⓘ</span> ព័ត៌មានអំពីបន្ទុក
+            </div>
+        </div>
+        
+        
+        <div class="content active" id="details-content">
+            <div class="update-time">(ធ្វើបច្ចុប្បន្នភាព: 08-11-2025 17:00)</div>
+            
+                <div class="owner-details-row">
+                    <div class="owner-photo-container">
+                        <img class="owner-photo" src="/image/photo_2025-09-29_10-56-12-removebg-preview.png" alt="Owner Photo">
+                    </div>
+                    <div class="owner-info">
+                        <div class="owner-label">ម្ចាស់កម្មសិទ្ធិ: <span class="owner-value">ស៊ីម មករា</span></div>
+                        <div class="owner-label">ភេទ: <span class="owner-value">ប្រុស</span></div>
+                        <div class="owner-label">លេខអត្តសញ្ញាណប័ណ្ណ: <span class="owner-value">011196245</span></div>
+                    </div>
+                </div>
+
+            <div class="data-table">
+                <div class="full-width-label-row">
+                    <div class="full-label-text">វិញ្ញាបនបត្រសម្គាល់អចលនវត្ថុលេខ </div>
+                    <div class="full-value-text">12120117-0918</div>
+                </div>
+
+                <div class="full-width-label-row" style="background-color: white;">
+                    <div class="full-label-text">ទីតាំងអចលនវត្ថុ </div>
+                    <div class="full-value-text location-value">
+                        ភូមិ : ភ្លូផ្អែម -
+                        សង្កាត់ : គោករកា -
+                        ខណ្ឌ : ព្រែកព្នៅ -
+                        រាជធានី : ភ្នំពេញ
+                    </div>
+                </div>
+
+                <div class="data-row">
+                    <div class="data-label">លេខក្បាលដី </div>
+                    <div class="data-value">0918</div>
+                </div>
+                
+                <div class="data-row">
+                    <div class="data-label">ទំហំ (ជាម៉ែត្រការ៉េ) </div>
+                    <div class="data-value">56</div>
+                </div>
+                
+                <div class="data-row">
+                    <div class="data-label">រូបភាពប្រើប្រាស់ដី </div>
+                    <div class="data-value">លំនៅឋាន</div>
+                </div>
+                
+                <div class="data-row">
+                    <div class="data-label">លក្ខណៈនៃការប្រើប្រាស់ដី </div>
+                    <div class="data-value">ឯកជន</div>
+                </div>
+                
+                <div class="data-row">
+                    <div class="data-label">ប្រភេទទ្រព្យ </div>
+                    <div class="data-value">ទ្រព្យសម្បត្តិឯកជន</div>
+                </div>
+                
+
+                </div>
+        </div>
+
+        <div class="content" id="payment-content">
+            <div class="update-time">(ធ្វើបច្ចុប្បន្នភាព: 08-11-2025 17:00)</div>
+
+            <div class="full-width-label-row" style="background-color: white;">
+                <div class="full-label-text">វិញ្ញាបនបត្រសម្គាល់អចលនវត្ថុលេខ </div>
+                <div class="full-value-text">12120117-0918</div>
+            </div>
+            
+            <div class="payment-screen">
+                <p class="payment-text">
+                    តម្លៃសេវាត្រួតពិនិត្យព័ត៌មានសុរិយោដី<br>
+                    <span class="payment-amount">20 000 រៀល</span>
+                </p>
+
+                <a class="payment-button pay-button" href="https://mlmupc.gov.kh/" target="_blank">
+                    បង់ប្រាក់មើលព័ត៌មាន
+                </a>
+
+                <a class="payment-button camdigikey-button" href="https://camdigikey.gov.kh/" target="_blank">
+                    ខ្ញុំមាន CamDigiKey
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript to switch between the two pages/tabs
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetId = tab.getAttribute('data-target');
+
+                    // 1. Remove active state from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active-tab'));
+                    contents.forEach(c => c.classList.remove('active'));
+
+                    // 2. Set active state on the clicked tab and its content
+                    tab.classList.add('active-tab');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+            
+            // Note: Button links are now handled by the <a> tag 'href' attribute
+        });
+    </script>
+
+</body>
+</html>
